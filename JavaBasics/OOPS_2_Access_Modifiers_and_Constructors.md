@@ -177,6 +177,30 @@ In Java, constructors differ from other methods in that:
 - Constructors cannot be directly invoked (the keyword “new” invokes them).
 - Constructors should not have non-access modifiers.
 
+The table below has the differences between constructors and methods listed out:
+
+| Constructors | Methods |
+|:-------:|:--------:|
+|    Constructors always have the same name as the class for which they are being created.    |   Method names could be anything but not the class name.    |
+|    Constructors never have any return type.    |    Methods can return any value or nothing by using the keyword void.    |
+|    The usage of a constructor in Java is minimal compared to a method.    |   It is called only when the object of a class is created, while methods can be called whenever.    |
+|    Constructors are invoked implicitly.    |    Methods can be called whenever the programmer desires them. Methods are called explicitly.    |
+|    Functionality-wise, constructors are used to initialize an object    |    Methods are used to execute a specific operation.    |
+|    A constructor would be created by default if the user provides none    |    Methods must be created.    |
+|    Constructor can’t have non-access modifiers. It means constructors can have public, protected, default, private. But it can never have abstract, final, static, synchronised.    |    Methods can have all the access modifiers like public, protected, default, private, abstract, final, static, synchronised etc etc all/any.    |
+
+
+### Constructor Overloading in Java
+In Java, constructors are similar to methods but without a return type. They can be overloaded, just like methods, allowing for the creation of multiple constructors with different parameter lists. Each constructor can serve a distinct purpose, with the compiler distinguishing them based on the number and types of parameters they accept. This technique, known as constructor overloading, enables flexibility in initializing objects based on varying sets of input parameters.
+
+
+What is this () in Java constructor?
+A: In Java, the parentheses () in a constructor declaration represent the parameter list the constructor may accept.
+
+What is the difference between a constructor and a destructor?
+A: A constructor is called when an object is created, while when an object is destroyed or goes out of scope, then the destructor is called.
+
+
 ### Copy constructor
 A copy constructor is a member function that initializes an object using another object of the same class. A copy constructor has the following general function prototype:
 
