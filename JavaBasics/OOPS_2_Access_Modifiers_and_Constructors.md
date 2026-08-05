@@ -372,6 +372,10 @@ Need to explore this later regarding Constructor :-
 7) https://www.scaler.com/topics/constructor-chaining-in-java/
 8) https://www.scaler.com/topics/clone-method-in-java/
 
+Note :- Important points to remember :-
+•	remember this important point, if any variable in java is declared with final keyword and it was not initialised at the time of declaration, then afterwards it can only be initialised by the Constructor of the class and that is also only for 1 time since variable was declared with “final” keyword.
+•	A constructor cannot be marked as final because whenever a class is inherited, the constructors are not inherited. Hence, marking it final doesn't make sense. Java throws compilation error saying – “modifier final not allowed here”
+
 
 ---
 # Project - Guess Game using OOPS Concepts
