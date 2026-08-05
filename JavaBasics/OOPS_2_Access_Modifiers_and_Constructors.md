@@ -44,6 +44,18 @@ There are four types of access modifiers in Java:
 
 ![](https://camo.githubusercontent.com/5d78da7eb91ae3ef8b046901c1ebd8d38cf4826a80b0b9d1cd4a002664a9301e/687474703a2f2f6e65742d696e666f726d6174696f6e732e636f6d2f6a6176612f6261736963732f696d672f6163636573732d6d6f6469666965722e706e67)
 
+There are two types of modifiers in Java: access modifiers and non-access modifiers.
+
+The access modifiers in Java specifies the accessibility or scope of a field, method, constructor, or class. We can change the access level of fields, constructors, methods, and class by applying the access modifier on it.
+
+There are four types of access modifiers in Java:
+* `public` - The access level of a public modifier is everywhere. It can be accessed from within the class, outside the class, within the package and outside the package
+* `protected` - The access level of a protected modifier is within the package and outside the package through child class. If you do not make the child class, it cannot be accessed from outside the package.
+* `private` - The access level of a private modifier is only within the class. It cannot be accessed from outside the class.
+* `default` - The access level of a default modifier is only within the package. It cannot be accessed from outside the package. If you do not specify any access level, it will be the default.
+
+![Access Modifiers](http://net-informations.com/java/basics/img/access-modifier.png)
+
 **Getters & Setters**
 
 If you try to read or write a private data member, outside the class, you will get a compile error. In order to work with private data members, you might need to create special public methods called `getters()` and `setters()` in the class for specific data members as shown below.
