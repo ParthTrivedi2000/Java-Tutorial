@@ -43,7 +43,7 @@ Constraints:
 
  */
 
-public class SW16FruitIntoBaskets {
+public class SW13FruitIntoBaskets {
     public int totalFruit(int[] fruits) {
         // Approach - 1:-
         /*

@@ -35,6 +35,8 @@ As collection is a group of objects. so now if I want to get object one by one, 
 And Universal cursor is, Iterator.
 if you want to get one by one elements from any collection --> Iterator() --> iterator() method will return Iterator type objs.
 
+Signature of all the above discussed methods are as below:-
+
 boolean add(Object o);
 boolean addAll(Collection c);
 boolean remove(Object o);
