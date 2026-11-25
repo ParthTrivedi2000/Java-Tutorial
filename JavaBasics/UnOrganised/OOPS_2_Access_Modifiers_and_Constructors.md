@@ -89,10 +89,11 @@ The advantage of this approach is you can set the value if it satisfies the clas
 A constructor is a special method that is called when an object is created. It is used to initialize the object. It is called automatically when the object is created. It can be used to set initial values for object attributes.Constructors are the gatekeepers of object-oriented design. Let us create a class for students:
 
 **Rules for Creating Java Constructor** :- There are some important and basic rules to create a constructor in Java.
-	Constructor names are always the same as the class name.
-	Constructors never have a return type.
-	There are four keywords in Java that is NEVER associated with a constructor – abstract, final, static, and synchronized.
-	Constructors in Java are, therefore, also called special methods, which are invoked automatically at the time of object creation.
+
+*	Constructor names are always the same as the class name.
+*	Constructors never have a return type.
+*	There are four keywords in Java that is NEVER associated with a constructor – abstract, final, static, and synchronized.
+*	Constructors in Java are, therefore, also called special methods, which are invoked automatically at the time of object creation.
 
 
 **Student.java**
@@ -206,10 +207,10 @@ The table below has the differences between constructors and methods listed out:
 In Java, constructors are similar to methods but without a return type. They can be overloaded, just like methods, allowing for the creation of multiple constructors with different parameter lists. Each constructor can serve a distinct purpose, with the compiler distinguishing them based on the number and types of parameters they accept. This technique, known as constructor overloading, enables flexibility in initializing objects based on varying sets of input parameters.
 
 
-What is this () in Java constructor?
+- What is this () in Java constructor?
 A: In Java, the parentheses () in a constructor declaration represent the parameter list the constructor may accept.
 
-What is the difference between a constructor and a destructor?
+- What is the difference between a constructor and a destructor?
 A: A constructor is called when an object is created, while when an object is destroyed or goes out of scope, then the destructor is called.
 
 
