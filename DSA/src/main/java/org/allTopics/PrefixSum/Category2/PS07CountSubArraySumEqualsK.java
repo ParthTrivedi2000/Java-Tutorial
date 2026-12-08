@@ -81,11 +81,10 @@ public class PS07CountSubArraySumEqualsK {
             for (int j = i; j < n; j++) {
                 // Add current element to sum
                 sum += arr[j];
-
-                // If sum equals k, increment count
-                if (sum == k) {
-                    count++;
-                }
+            }
+            // If sum equals k, increment count
+            if (sum == k) {
+                count++;
             }
         }
 
@@ -98,29 +97,31 @@ public class PS07CountSubArraySumEqualsK {
     // TC:- O(N), SC:- O(N)
     public int subarraySum(int[] nums, int k) {
 
-/*
- whenever finding subarray with sums question is there, then we can use concept
- pf+hashing
- or carray forward + hashing
-
- Concept:-
- Concept says, 1st precalculate the sum. Now if this sum-target is available previously in the DS(Map/Set) then i.e. there
- exists a subarray with that target sum. hence you can get the count of (sum-target) key. And then you have to update the
- DS with the current sum available for future use (remember here you need to put the sum not the element arr[i] because
- I made this mistake so many times by tracking elem instead of currSum, so highlighting here)
-
- And to handle one of the edge case, at starting only, put (0,1) in the mp.
-
- */
+    /*
+     whenever finding subarray with sums question is there, then we can use concept
+     pf+hashing
+     or carray forward + hashing
+    
+     Concept:-
+     Concept says, 1st precalculate the sum. Now if this sum-target is available previously in the DS(Map/Set) then i.e. there
+     exists a subarray with that target sum. hence you can get the count of (sum-target) key. And then you have to update the
+     DS with the current sum available for future use (remember here you need to put the sum not the element arr[i] because
+     I made this mistake so many times by tracking elem instead of currSum, so highlighting here)
+    
+     And to handle one of the edge case, at starting only, put (0,1) in the mp.
+    
+     */
 
         int sum=0;
         int cnt=0;
-        Map<Integer,Integer> mp = new HashMap<>();
+        Map<Integer,Integer> mp = new HashMap<>(); // {Sum , sum's freq till ith index}
         mp.put(0,1);
         for(int i=0;i<nums.length;i++){
             sum+=nums[i];
             if(mp.containsKey(sum-k)) cnt+=mp.get(sum-k);
-            mp.put(sum, mp.getOrDefault(sum,0)+1);
+            // if(mp.containsKey(sum)) mp.put(sum,mp.get(sum)+1);
+            // else mp.put(sum,1);
+            mp.put(sum, mp.getOrDefault(sum,0)+1); // (this single line covering above both the lines)
         }
         return cnt;
     }
