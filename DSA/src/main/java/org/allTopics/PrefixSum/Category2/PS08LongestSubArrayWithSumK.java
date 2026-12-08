@@ -105,9 +105,11 @@ public class PS08LongestSubArrayWithSumK {
          */
 
 
-        // Better Approach :- Hashing
         // if array contains -ve integers, then this is the most optimised approach we can have
+        
+        // Better Approach :- Hashing
         // TC:- O(N), SC:- O(N)
+        /*
         Map<Long,Integer> mp = new HashMap<>();
         long sum=0;
         int maxL = Integer.MIN_VALUE;
@@ -122,5 +124,53 @@ public class PS08LongestSubArrayWithSumK {
             // mp.put(sum, i);
         }
         return maxL;
+        
+         */
+
+
+
+        // Better Approach:- PF + Hashing
+        // TC:- O(2N), SC:- O(2N)
+        // Working & Tested:-
+        
+        /*
+        int[] pf = new int[arr.length];
+        pf[0] = arr[0];
+        for(int i=1;i<arr.length;i++){
+            pf[i] = pf[i-1]+arr[i];
+        }
+        
+
+        int maxLen = 0;
+        Map<Integer,Integer> mp = new HashMap<>();
+        mp.put(0,-1);
+        for(int i=0;i<arr.length;i++){
+            if(mp.containsKey(pf[i]-k)){
+                maxLen = Math.max(maxLen, i-mp.get(pf[i]-k));
+            }
+            if(!mp.containsKey(pf[i])) mp.put(pf[i],i);
+        }
+        
+        return maxLen;
+        
+         */
+        
+        
+
+        // Better Approach:- Carry Forward + Hashing
+        // TC:- O(N), SC:- O(N)
+        // Working & Tested:-
+        int sum=0;
+        int maxLen = 0;
+        Map<Integer,Integer> mp = new HashMap<>();
+        mp.put(sum,-1);
+        for(int i=0;i<arr.length;i++){
+            sum+=arr[i];
+            if(mp.containsKey(sum-k)){
+                maxLen = Math.max(maxLen, i-mp.get(sum-k));
+            }
+            if(!mp.containsKey(sum)) mp.put(sum,i);
+        }
+        return maxLen;
     }
 }
