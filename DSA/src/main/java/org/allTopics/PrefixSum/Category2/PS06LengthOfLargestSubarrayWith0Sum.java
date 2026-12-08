@@ -100,6 +100,31 @@ public class PS06LengthOfLargestSubarrayWith0Sum {
 
      */
 
+    // Approach - 3:- Efficient using (PF + Hashing):-
+    // TC:- O(2N), SC:-O(2N)
+    
+    public int maxLength(int arr[]) {
+        // code here
+        int[] pf = new int[arr.length];
+        pf[0] = arr[0];
+        for(int i=1;i<arr.length;i++){
+            pf[i] = pf[i-1]+arr[i];
+        }
+        
+        
+        Map<Integer,Integer> mp = new HashMap<>();
+        mp.put(0,-1);
+        int ans = 0;
+        for(int i=0;i<arr.length;i++){
+            if(mp.containsKey(pf[i])){
+                ans = Math.max(ans, i-mp.get(pf[i]));
+                // mp.put(pf[i],i);
+            }
+            else mp.put(pf[i],i);
+        }
+        return ans;
+    }
+
     // Approach - 3:- Efficient using Carry forward + Hashing:-
     // TC:- O(N) SC:- O(N)
 
